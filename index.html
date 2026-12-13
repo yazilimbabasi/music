@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+  <title>Müzik Kutusu</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Müzik Kutusu</h1>
+    <button id="keyBtn" type="button">API anahtarı</button>
+  </header>
+
+  <form id="searchForm">
+    <input id="query" type="search" placeholder="Şarkı ara veya YouTube linki yapıştır" autocomplete="off" required>
+    <button type="submit">Ara</button>
+  </form>
+  <p id="status" role="status"></p>
+
+  <main>
+    <section class="stage">
+      <div class="video"><div id="player"></div></div>
+      <p id="nowPlaying">Henüz bir şey çalmıyor</p>
+      <div class="controls">
+        <button id="prevBtn" type="button">⏮ Önceki</button>
+        <button id="playBtn" type="button">▶ Çal</button>
+        <button id="nextBtn" type="button">Sonraki ⏭</button>
+        <button id="shuffleBtn" type="button" aria-pressed="false">Karışık</button>
+        <button id="repeatBtn" type="button" aria-pressed="false">Tekrarla</button>
+      </div>
+    </section>
+
+    <section>
+      <nav>
+        <button type="button" data-tab="results" aria-pressed="true">Sonuçlar</button>
+        <button type="button" data-tab="queue" aria-pressed="false">Sıra</button>
+        <button type="button" data-tab="favs" aria-pressed="false">Favoriler</button>
+      </nav>
+      <ul id="list"></ul>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+  <script src="https://www.youtube.com/iframe_api"></script>
+</body>
+</html>
